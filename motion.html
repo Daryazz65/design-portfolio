@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Импульс — кинетическая типографика</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131316;color:white;font:16px Arial;display:grid;place-content:center;min-height:100dvh}main{width:min(94vw,130vh,1350px)}header,footer{display:flex;justify-content:space-between;align-items:center;margin:15px 0}a{color:white}button{background:#e8ff40;color:#141418;font:bold 16px Arial;border:0;padding:12px 22px;cursor:pointer}section{aspect-ratio:16/9;container-type:inline-size;overflow:hidden;position:relative;background:#1f15dc}article{position:absolute;inset:0;display:grid;place-content:center;font:1000 italic 16cqw/.83 Arial;letter-spacing:-.09em;text-align:center}i{position:absolute;background:#edff36;inset:-40% -20%;transform:rotate(-18deg)}b{display:block;color:#17151e}em{color:#edff36}small{position:absolute;bottom:5%;left:5%;font:bold 1.5cqw monospace;letter-spacing:.13em}aside{height:3px;background:#edff36;transform-origin:left}
+</style><main><header><a href="index.html#motion">← Портфолио</a>Кинетическая типографика</header>
+<section aria-label="Импульс. Лови ритм. Ночь электронной музыки. 24 июля."><article>03</article><article>02</article><article>01</article><article><em>ЛОВИ</em>ЛОВИ<em>ЛОВИ</em></article><i></i><article><b>РИТМ</b></article><article>ИМПУЛЬС</article><small>24 / 07　 НОЧЬ ЭЛЕКТРОННОЙ МУЗЫКИ</small></section><aside></aside>
+<footer><button>Пауза</button><output></output></footer></main>
+<script>
+const els=[...document.querySelector('section').children],btn=document.querySelector('button')
+const a=(i,keys,start,duration)=>els[i].animate(keys,{duration,delay:start,fill:'both',easing:'cubic-bezier(.22,.7,.25,1)'})
+for(let i=0;i<3;i++)a(i,[{transform:'scale(4)',opacity:0},{transform:'scale(1.7)',opacity:1,offset:.35},{transform:'scale(1.5)',opacity:1,offset:.92},{opacity:0}],i*450,450)
+a(3,[{transform:'translateX(-110%)'},{transform:'translateX(0) skew(-6deg)',offset:.38},{transform:'translateX(0) scale(1.17)',offset:.83},{transform:'translateX(120%)'}],1320,1550)
+a(4,[{transform:'rotate(-18deg) translateX(-140%)'},{transform:'rotate(-18deg)',offset:.25},{transform:'rotate(-18deg)',offset:.72},{transform:'rotate(-18deg) translateX(140%)'}],2550,2100)
+a(5,[{transform:'scale(0)'},{transform:'scale(1.9) rotate(-8deg)',offset:.25},{transform:'scale(1.4) rotate(-8deg)',offset:.47},{transform:'scale(1.8) rotate(-8deg)',offset:.65},{transform:'translateY(-160%)'}],2850,1550)
+a(6,[{transform:'translateY(120%)'},{transform:'translateY(0)',offset:.23},{transform:'scale(.96)',color:'#edff36',offset:.5},{transform:'scale(1)',color:'#fff'}],4250,2700)
+a(7,[{opacity:0,transform:'translateY(200%)'},{opacity:1,transform:'translateY(0)'}],5150,760)
+const list=document.getAnimations();list.forEach(x=>x.pause())
+let t=matchMedia('(prefers-reduced-motion: reduce)').matches?7500:0,play=t===0,last=performance.now()
+function draw(now){if(play)t=Math.min(7500,t+now-last);last=now;if(t===7500)play=false;list.forEach(x=>x.currentTime=t);document.querySelector('aside').style.transform='scaleX('+t/7500+')';document.querySelector('output').value=(t/1000).toFixed(1)+' / 7.5 с';btn.textContent=play?'Пауза':t===7500?'Повторить':'Продолжить';if(play)requestAnimationFrame(draw)}
+btn.onclick=()=>{if(t===7500)t=0;play=!play;last=performance.now();if(play)requestAnimationFrame(draw)}
+draw(last)
+</script></html>

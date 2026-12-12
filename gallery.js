@@ -1,9 +1,164 @@
 const projects = {
+  ...{
+  "puma": {
+    "title": "Puma Speedcat",
+    "category": "Карточка Wildberries · 3 слайда · Концепт",
+    "description": "Красная пара на фоне металла и асфальта. На втором слайде виден профиль подошвы, на третьем — фактура верха и строчка на боковой полосе.",
+    "slides": [
+      [
+        "puma1",
+        "Кроссовки Puma Speedcat"
+      ],
+      [
+        "puma2",
+        "Низкий профиль подошвы"
+      ],
+      [
+        "puma3",
+        "Шнуровка и строчка"
+      ]
+    ],
+    "zoom": true,
+    "portrait": true
+  },
+  "haier": {
+    "title": "Haier 32 H5",
+    "category": "Карточка Wildberries · 3 слайда · Концепт",
+    "description": "Мяч, крыло орла и космонавт выходят за рамку экрана. Три сцены знакомят с телевизором через спорт, съёмку природы и кино.",
+    "slides": [
+      [
+        "haier1",
+        "Телевизор на стадионе"
+      ],
+      [
+        "haier2",
+        "Контраст света и тени в HDR10"
+      ],
+      [
+        "haier3",
+        "Кино на Android TV"
+      ]
+    ],
+    "zoom": true,
+    "portrait": true
+  },
+  "mixit": {
+    "title": "MIXIT",
+    "category": "Карточка Wildberries · 3 слайда · Концепт",
+    "description": "Светлый корпус кисти выделяется на вишнёвом фоне. Крупные планы показывают мягкий ворс и то, как маленькие кисти крепятся к ручке.",
+    "slides": [
+      [
+        "mixit1",
+        "Кисть для макияжа 4 в 1"
+      ],
+      [
+        "mixit2",
+        "Ворс для сухих текстур"
+      ],
+      [
+        "mixit3",
+        "Магнитное крепление"
+      ]
+    ],
+    "zoom": true,
+    "portrait": true
+  },
+  "drift": {
+    "title": "Ночной заезд",
+    "category": "Игровой баннер · Концепт",
+    "description": "Концепт анонса для мобильной гонки. Фары и отражения на мокром асфальте ведут взгляд к названию события и времени старта.",
+    "slides": [
+      [
+        "drift",
+        "Анонс первого сезона гонок"
+      ]
+    ],
+    "zoom": true,
+    "portrait": false
+  },
+  "stickers": {
+    "title": "Кот на старте",
+    "category": "Стикеры для Telegram · Концепт",
+    "description": "Шесть реакций для чата игроков. Клетчатый флаг, оранжевый комбинезон и белая обводка объединяют эмоции от старта до победы.",
+    "slides": [
+      [
+        "stickers",
+        "Шесть стикеров с котом-гонщиком"
+      ]
+    ],
+    "zoom": true,
+    "portrait": false
+  },
+  "gear": {
+    "title": "Поймай момент",
+    "category": "Гейм-дизайн · прототип · Концепт",
+    "description": "Переключите пять передач и наберите 300 очков. С каждым раундом метка ускоряется, а зона попадания сужается. В прототипе можно проверить баланс и прочитать правила начисления очков.",
+    "slides": [
+      [
+        "gear",
+        "Шкала переключения передач"
+      ]
+    ],
+    "action": [
+      "drive.html",
+      "Начать игру"
+    ],
+    "zoom": false,
+    "portrait": false
+  },
+  "motion": {
+    "title": "Импульс",
+    "category": "Моушн-дизайн · 7,5 с · Концепт",
+    "description": "Кинетическая афиша ночи электронной музыки. Обратный отсчёт задаёт темп, затем слова меняют масштаб и наклон. В финале движение замедляется, чтобы зритель успел прочитать дату.",
+    "slides": [
+      [
+        "pulse",
+        "Финальный кадр афиши"
+      ]
+    ],
+    "action": [
+      "motion.html",
+      "Смотреть анимацию"
+    ],
+    "zoom": false,
+    "portrait": false
+  },
+  "lake": {
+    "title": "Тихий берег",
+    "category": "Презентация · 5 слайдов · Концепт",
+    "description": "Презентация для гостей загородного дома. После знакомства с местом и интерьером гости видят пример программы выходных и узнают, как запросить стоимость.",
+    "slides": [
+      [
+        "lake1",
+        "Дом на берегу озера"
+      ],
+      [
+        "lake2",
+        "Размещение для двоих"
+      ],
+      [
+        "lake3",
+        "Интерьер дома"
+      ],
+      [
+        "lake4",
+        "Программа выходных"
+      ],
+      [
+        "lake5",
+        "Выбор дат"
+      ]
+    ],
+    "zoom": true,
+    "portrait": false
+  }
+},
   srez: {
     title: 'Срез',
-    category: 'Обложка журнала',
+    category: 'Журнальная вёрстка',
+    zoom: true,
     description: 'Обложка первого выпуска журнала об архитектуре. Линия тени от бетонной стены задаёт композицию, а контрастная типографика выделяет название и тему номера.',
-    slides: [['srez', 'Обложка журнала «Срез»']],
+    slides: [['srez', 'Обложка журнала «Срез»'], ['spread', 'Разворот «Геометрия тени»']],
   },
   luma: {
     title: 'Luma Dome',
@@ -81,7 +236,7 @@ function openProject(project) {
   dialog.querySelector('#case-title').textContent = project.title;
   dialog.querySelector('.case-category').textContent = project.category;
   dialog.querySelector('.case-description').textContent = project.description;
-  dialog.classList.toggle('wide-slides', Boolean(project.zoom));
+  dialog.classList.toggle('wide-slides', Boolean(project.zoom && !project.portrait));
   controls.hidden = thumbnails.hidden = project.slides.length < 2;
   thumbnails.replaceChildren();
   if (!thumbnails.hidden) {
@@ -100,7 +255,7 @@ function openProject(project) {
   action.hidden = !project.action && !project.zoom;
   action.target = project.external || project.zoom ? '_blank' : '_self';
   action.rel = 'noopener';
-  if (project.zoom) action.textContent = 'Открыть экран крупнее';
+  if (project.zoom) action.textContent = 'Открыть крупнее';
   if (project.action) {
     [action.href, action.textContent] = project.action;
   }

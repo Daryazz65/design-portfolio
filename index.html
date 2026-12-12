@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Шесть проектов по графическому и веб-дизайну: от журнальной обложки до интерактивной 3D-комнаты и интерфейса диспетчера.">
+  <meta name="description" content="Портфолио Дарьи Зининой. Графический дизайн, вёрстка, презентации, игры, анимация и UX/UI.">
   <meta name="theme-color" content="#171817">
   <title>Портфолио — графический и веб-дизайн</title>
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="gallery.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="gallery.js?v=5" defer></script>
 </head>
 <body id="top">
   <header class="header shell">
@@ -21,7 +21,7 @@
     <section class="intro" aria-labelledby="intro">
       <div class="intro-copy">
         <h1 id="intro">Графический<br>и <em>веб-дизайн</em></h1>
-        <p>Шесть проектов. От журнальной обложки до интерактивной 3D-комнаты и рабочего интерфейса.</p>
+        <p>Дарья Зинина. Три года в дизайне, из них два года работаю с заказчиками удалённо.</p>
       </div>
       <div class="intro-art" aria-hidden="true">
         <img src="assets/cabin-detail.webp" width="900" height="605" alt="" fetchpriority="high">
@@ -29,14 +29,52 @@
     </section>
 
     <section class="work-section" id="works" aria-labelledby="works-title">
-      <h2 id="works-title">Работы</h2>
-      <div class="work-grid">
-        <article class="project project-cover" id="srez">
-          <a class="project-link" href="assets/srez.webp" data-project="srez" aria-label="Срез — посмотреть обложку журнала">
-            <div class="visual"><img src="assets/srez.webp" width="1080" height="1440" alt="Обложка журнала Срез с бетонной стеной и резкой тенью"></div>
-            <div class="project-name"><h3>Срез</h3><span>Обложка журнала</span><span class="open" aria-hidden="true">+</span></div>
+      <nav class="jump" aria-label="Направления"><a href="#products">Маркетплейсы</a><a href="#print">Вёрстка и презентации</a><a href="#graphic">Графика</a><a href="#games">Игры и моушн</a><a href="#web-design">Веб и UX/UI</a></nav>
+      <h2 id="works-title">Карточки товаров</h2>
+      <div class="work-grid" id="products">
+        <article class="project product" id="puma">
+          <a class="project-link" href="assets/puma1.webp" data-project="puma">
+            <div class="visual"><img src="assets/puma1.webp" alt="Кроссовки Puma Speedcat" loading="lazy"></div>
+            <div class="project-name"><h3>Puma Speedcat</h3><span>Карточка Wildberries · 3 слайда</span><span class="open" aria-hidden="true">+</span></div>
           </a>
         </article>
+        <article class="project product" id="haier">
+          <a class="project-link" href="assets/haier1.webp" data-project="haier">
+            <div class="visual"><img src="assets/haier1.webp" alt="Телевизор на стадионе" loading="lazy"></div>
+            <div class="project-name"><h3>Haier 32 H5</h3><span>Карточка Wildberries · 3 слайда</span><span class="open" aria-hidden="true">+</span></div>
+          </a>
+        </article>
+        <article class="project product" id="mixit">
+          <a class="project-link" href="assets/mixit1.webp" data-project="mixit">
+            <div class="visual"><img src="assets/mixit1.webp" alt="Кисть для макияжа 4 в 1" loading="lazy"></div>
+            <div class="project-name"><h3>MIXIT</h3><span>Карточка Wildberries · 3 слайда</span><span class="open" aria-hidden="true">+</span></div>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="work-section" id="print" aria-labelledby="print-title">
+      <h2 id="print-title">Вёрстка и презентации</h2>
+      <div class="work-grid">
+        <article class="project project-cover" id="srez">
+          <a class="project-link" href="assets/srez.webp" data-project="srez" aria-label="Срез — посмотреть журнал">
+            <div class="visual"><img src="assets/srez.webp" width="1080" height="1440" alt="Обложка журнала Срез с бетонной стеной и резкой тенью"></div>
+            <div class="project-name"><h3>Срез</h3><span>Журнал · обложка и разворот</span><span class="open" aria-hidden="true">+</span></div>
+          </a>
+        </article>
+        <article class="project poster" id="lake">
+          <a class="project-link" href="assets/lake1.webp" data-project="lake">
+            <div class="visual"><img src="assets/lake1.webp" alt="Дом на берегу озера" loading="lazy"></div>
+            <div class="project-name"><h3>Тихий берег</h3><span>Презентация · 5 слайдов</span><span class="open" aria-hidden="true">+</span></div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="work-section" id="graphic" aria-label="Графический дизайн">
+      <h2>Графический дизайн</h2>
+      <div class="work-grid">
         <article class="project project-lamp" id="luma">
           <a class="project-link" href="assets/luma-main.webp" data-project="luma" aria-label="Luma Dome — открыть галерею из четырёх слайдов">
             <div class="visual"><img src="assets/luma-main.webp" width="1080" height="1440" alt="Карточка жёлтой беспроводной лампы Luma Dome"></div>
@@ -47,6 +85,36 @@
           <a class="project-link" href="assets/obzhig.webp" data-project="obzhig" aria-label="Обжиг — посмотреть логотип">
             <div class="visual"><img src="assets/obzhig.webp" width="1200" height="820" alt="Терракотовый логотип Обжиг и его версии" loading="lazy"></div>
             <div class="project-name"><h3>Обжиг</h3><span>Логотип</span><span class="open" aria-hidden="true">+</span></div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="work-section" id="games" aria-labelledby="games-title">
+      <h2 id="games-title">Игры и моушн</h2>
+      <div class="work-grid">
+        <article class="project poster" id="drift">
+          <a class="project-link" href="assets/drift.webp" data-project="drift">
+            <div class="visual"><img src="assets/drift.webp" alt="Анонс первого сезона гонок" loading="lazy"></div>
+            <div class="project-name"><h3>Ночной заезд</h3><span>Игровой баннер</span><span class="open" aria-hidden="true">+</span></div>
+          </a>
+        </article>
+        <article class="project poster" id="stickers">
+          <a class="project-link" href="assets/stickers.webp" data-project="stickers">
+            <div class="visual"><img src="assets/stickers.webp" alt="Шесть стикеров с котом-гонщиком" loading="lazy"></div>
+            <div class="project-name"><h3>Кот на старте</h3><span>Стикеры для Telegram</span><span class="open" aria-hidden="true">+</span></div>
+          </a>
+        </article>
+        <article class="project poster" id="gear">
+          <a class="project-link" href="drive.html" data-project="gear">
+            <div class="visual"><img src="assets/gear.webp" alt="Шкала переключения передач" loading="lazy"></div>
+            <div class="project-name"><h3>Поймай момент</h3><span>Гейм-дизайн · прототип</span><span class="open" aria-hidden="true">+</span></div>
+          </a>
+        </article>
+        <article class="project poster" id="motion">
+          <a class="project-link" href="motion.html" data-project="motion">
+            <div class="visual"><img src="assets/pulse.webp" alt="Финальный кадр афиши" loading="lazy"></div>
+            <div class="project-name"><h3>Импульс</h3><span>Моушн-дизайн · 7,5 с</span><span class="open" aria-hidden="true">+</span></div>
           </a>
         </article>
       </div>

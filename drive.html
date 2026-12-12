@@ -1,0 +1,39 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ночной заезд — прототип</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0e19;color:white;font:17px/1.45 Arial}main{max-width:980px;width:92%;margin:auto;padding:3vh 0}a{color:#ffb574}header,section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:20px}b{color:#ff873b}h1{font:bold italic clamp(30px,5vw,62px)/1 Arial;letter-spacing:-.05em;margin:20px 0 0}p{max-width:740px;color:#c7cfe7}button{background:#ff822e;border:0;padding:16px 27px;font:bold 17px Arial;color:#111;cursor:pointer;touch-action:manipulation}button:disabled{background:#333a4a;color:white}
+.stage{background:radial-gradient(ellipse at 50% 80%,#20386b,transparent 71%),repeating-linear-gradient(118deg,#111929 0 3px,#101728 3px 6px);aspect-ratio:16/9;position:relative;overflow:hidden;margin:16px 0}.track{position:absolute;bottom:9%;left:5%;right:5%;height:10%;background:#000c;border:1px solid #fff9}.zone{position:absolute;inset-block:0;background:repeating-linear-gradient(120deg,#ff7619 0 8px,#ff9349 8px 14px)}.bar{width:5px;height:150%;top:-25%;position:absolute;background:white;box-shadow:0 0 10px white;transform:translateX(-50%)}output{font-weight:bold}details{margin-top:24px;border-top:1px solid #555;padding:16px 0}summary{cursor:pointer}small{font:14px monospace}
+.stage{container-type:inline-size;text-align:center}.dial{width:53%;aspect-ratio:1;margin:7% auto;border-radius:50%;background:repeating-conic-gradient(from -90deg,white 0 1deg,transparent 1deg 4deg),conic-gradient(from -90deg,#164570 0 32%,#ff6320 32% 50%,transparent 50%);mask:radial-gradient(closest-side,transparent 84%,black 85%);clip-path:inset(0 0 50%)}.hud{position:absolute;inset:30% 0 auto;font:italic 900 14cqw/1 Arial}.hud span{display:block;color:#ff8132;font:bold 2.2cqw monospace;letter-spacing:.3em}</style><main><header><a href="index.html#games">← Портфолио</a><small>ПРОТОТИП / 01</small></header><h1>Поймай момент</h1><p>Пять переключений передач. Нажми пробел или кнопку, когда белая метка окажется в оранжевой зоне. Чем ближе к центру, тем больше очков.</p>
+<section><strong id="step"></strong><b id="score"></b></section><div class="stage"><div class="dial"></div><div class="hud"><span>ПЕРЕДАЧА</span><strong>01</strong></div><div class="track"><div class="zone"></div><div class="bar"></div></div></div><section><button id="hit">Начать заезд</button><output aria-live="polite"></output></section>
+<details open><summary>Как устроена механика</summary><p>За точное попадание игрок получает 100 очков, за попадание у края зоны — 50, за промах — 0. Для победы нужно набрать 300 из 500. После промаха заезд продолжается, поэтому остаётся шанс отыграться.</p><p>От первой передачи к пятой ширина зоны уменьшается с 32% до 16% шкалы, а метка ускоряется. Первый этап знакомит с управлением, последние два требуют поймать новый ритм.</p></details></main>
+<script>
+const $=s=>document.querySelector(s),btn=$('#hit'),out=$('output')
+let n=0,total=0,start=0,state='ready',frame
+const center=()=>[61,36,74,45,68][n],half=()=>16-2*n
+function setup(){document.querySelector(".hud strong").textContent="0"+(n+1);
+ $('#step').textContent='Передача '+(n+1)+' / 5'
+ $('#score').textContent=total+' / 500'
+ $('.zone').style.left=center()-half()+'%'
+ $('.zone').style.width=2*half()+'%'
+ $('.bar').style.left='0%'
+}
+function move(t){
+ const x=100-Math.abs(100-(Math.max(0,t-start)*(.067+n*.013))%200)
+ $('.bar').style.left=x+'%'
+ frame=requestAnimationFrame(move)
+}
+function run(){setup();start=performance.now();state='go';btn.disabled=false;btn.textContent='Переключить';move(start)}
+function press(){
+ if(state==='wait')return
+ if(state!=='go'){n=total=0;out.textContent='Цель — 300 очков';run();return}
+ cancelAnimationFrame(frame)
+ const delta=Math.abs(parseFloat($('.bar').style.left)-center())/half()
+ const points=delta>1?0:Math.round(100-50*delta)
+ total+=points;$('#score').textContent=total+' / 500'
+ out.textContent=points?'+'+points+' очков':'Промах'
+ if(++n===5){state='end';btn.textContent='Ещё заезд';out.textContent=(total>=300?'Победа! ':'Финиш. ')+total+' из 500';return}
+ state='wait';btn.disabled=true;setTimeout(run,650)
+}
+btn.onclick=press
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='SUMMARY'){e.preventDefault();if(!e.repeat)press()}})
+setup()
+</script></html>
