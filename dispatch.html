@@ -1,0 +1,44 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Расписание выезда / Учебный макет</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#122d48;background:#edf2f7;font:16px/1.45 Arial}header,nav,section,.row,.actions{display:flex;align-items:center;gap:18px}header{background:#102d4c;color:white;padding:19px 4%;border-top:5px solid #f99134}header strong{font-size:21px}header b{font-size:14px;background:#ffe4ce;color:#753509;padding:6px 12px;border-radius:4px}header a{color:white;margin-left:auto}nav{background:white;padding:0 4%;gap:35px;border-bottom:1px solid #cfdae6}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #aebfd0;border-radius:5px;padding:12px 16px}button{cursor:pointer;font-weight:bold}nav button,.link{border:none;background:none;border-radius:0;color:#4f6479;padding:18px 0;border-bottom:4px solid transparent}nav button[aria-current=true]{border-color:#1169bd;color:#07589d}.link{padding:5px 0;color:#07589d}button:hover,tr:hover td{background:#eef6ff}button:focus-visible,input:focus,select:focus,a:focus-visible{outline:3px solid #ee8020;outline-offset:3px}main{width:92%;max-width:1460px;margin:32px auto}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-.7px}h2{font-size:22px}.row{justify-content:space-between;margin:19px 0}small,.muted,footer{font-size:14px;color:#51667b}section,.sheet,form{padding:23px;background:white;border:1px solid #d5dfea;border-radius:8px}form{display:grid;grid-template-columns:1.1fr 1.65fr 1fr auto auto;gap:16px;align-items:end}label{display:grid;gap:7px;font-size:14px;font-weight:bold;min-width:0}input,select{min-width:0;width:100%;font-size:16px;font-weight:400;height:48px}.primary{color:white;background:#075cae;border:0;height:48px;padding-inline:30px}.primary:hover{background:#063c77}.sheet{padding:0;overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}td,th{padding:14px 20px;border-bottom:1px solid #dfe7ef}th{font-size:14px;color:#435c74;background:#e3ebf4}tr:last-child td{border:0}.tag{display:inline-block;background:#e5f4ed;color:#135941;border-radius:5px;font:bold 14px Arial;padding:7px 10px}.rank{color:#154e8a;background:#e7f2ff}.num{font-variant-numeric:tabular-nums}footer{margin-top:24px;line-height:1.7}footer a{color:#0a539a}article{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}article section{display:block}dl{margin:16px 0 0}dt{font-size:14px;color:#526b84;margin-top:20px}dd{margin:3px 0;font-weight:bold;font-size:18px}summary{cursor:pointer}summary:hover{text-decoration:underline}[hidden]{display:none!important}@media(max-width:940px){form{grid-template-columns:1fr 1fr}header,.row,nav{flex-wrap:wrap;gap:12px}nav button{font-size:14px}h1{font-size:25px}article{grid-template-columns:1fr}header strong{width:100%}form label:nth-child(2){grid-column:1/-1;grid-row:1}main{margin:17px auto}td,th{padding:10px}form{padding:15px}.sheet table{font-size:15px}.primary{padding:10px}header a{font-size:14px}nav{gap:20px}nav button{padding:12px 0}}
+</style>
+<header><strong>Справочник диспетчера</strong><b>Учебный режим</b><a href="index.html#dispatcher">В портфолио ↗</a></header>
+<nav><button data-nav="search">Расписание</button><button data-nav="history">История</button><button data-nav="about">Документы</button></nav>
+<main><div class="row"><h1 tabindex="-1">Расписание выезда</h1><span class="muted">Учебный гарнизон / Редакция 04</span></div>
+<form><label>Район выезда<select id="area"><option value="">Все районы</option><option>Северный</option><option>Западный</option><option>Южный</option></select></label>
+<label>Населённый пункт или улица<input type="search" id="query" placeholder="Например, Лесная" maxlength="60"></label>
+<label>Вид работ<select id="kind"><option value="">Все виды</option><option>Пожар</option><option>АСР</option></select></label><button class="primary">Найти</button><button type="reset">Сбросить</button></form>
+<div id="result" aria-live="polite"></div>
+<footer>Все адреса, номера подразделений и назначения вымышлены. Макет не предназначен для оперативной работы.<br><a href="assets/Dispatch.fig" download>Скачать макет для Figma (.fig)</a></footer></main>
+<script>
+const $=q=>document.querySelector(q),form=$('form'),area=$('#area'),kind=$('#kind'),q=$('#query'),result=$('#result')
+const data=[
+['Северный','Сосновск','Лесная, 14','ПСЧ-01','Пожар','1'],
+['Северный','Сосновск','Лесная, 21','ПСЧ-02','АСР',''],
+['Западный','Озёрный','Прибрежная, 6','ПСЧ-03','Пожар','2'],
+['Южный','Речное','Садовая, 12','ПСЧ-04','Пожар','1'],
+['Западный','Озёрный','Маячная, 8','ПСЧ-03','АСР',''],
+['Северный','Сосновск','Парковая, 3','ПСЧ-01','Пожар','1-БИС']]
+let log=[],page='search'
+const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const match=s=>s.toLowerCase().replaceAll('ё','е')
+function nav(id,title){page=id;form.hidden=id!=='search';$('h1').textContent=title;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===id))}
+function table(labels,rows){return '<div class="sheet"><table><thead><tr>'+labels.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'}
+function show(save=false){
+ nav('search','Расписание выезда')
+ let list=data.filter(d=>(!area.value||area.value===d[0])&&(!kind.value||kind.value===d[4])&&match(d.slice(1,3).join(' ')).includes(match(q.value.trim())))
+ if(save)log.unshift([area.value,q.value,kind.value,list.length])
+ result.innerHTML='<div class="row"><h2>Записи расписания</h2><span>Найдено '+list.length+' из '+data.length+'</span></div>'+(list.length?table(['Район','Населённый пункт','Улица, дом','Подразделение','Работы','Ранг пожара','Карточка'],list.map(d=>`<tr><td>${d[0]}</td><td>${d[1]}</td><td>${d[2]}</td><td><strong>${d[3]}</strong></td><td><span class="tag ${d[5]?'rank':''}">${d[4]}</span></td><td>${d[5]||'Не применим'}</td><td><button class="link" aria-label="Открыть запись ${d[2]}" onclick="detail(${data.indexOf(d)})">Открыть ↗</button></td></tr>`).join('')):'<section><p>Записей нет. Проверьте улицу или сбросьте фильтры.</p><button onclick="form.reset()">Сбросить</button></section>')
+}
+function detail(i){
+ let d=data[i];nav('search','Карточка расписания № 0'+(i+1));form.hidden=true
+ result.innerHTML=`<button class="link" onclick="show()">← К результатам поиска</button><article><section><h2>Территория выезда</h2><dl><dt>Район</dt><dd>${d[0]}</dd><dt>Населённый пункт</dt><dd>${d[1]}</dd><dt>Улица, дом</dt><dd>${d[2]}</dd></dl></section><section><h2>Запись подразделения</h2><dl><dt>Подразделение пожарной охраны</dt><dd>${d[3]}</dd><dt>Вид работ</dt><dd>${d[5]?'Тушение пожара':'Аварийно-спасательные работы'}</dd><dt>Номер (ранг) пожара</dt><dd>${d[5]||'Не применим'}</dd></dl></section></article><div class="row"><span>Источник / Учебное расписание, редакция 04</span><button onclick="show()">Закрыть карточку</button></div>`
+ $('h1').focus()
+}
+function restore(i){[area.value,q.value,kind.value]=log[i];show()}
+function historyPage(){nav('history','История запросов');result.innerHTML='<div class="row"><span>Запросы текущего сеанса</span><button onclick="log=[];historyPage()">Очистить историю</button></div>'+(log.length?table(['Район','Адрес','Вид работ','Найдено','Действие'],log.map(([a,b,c,n],i)=>`<tr><td>${a||'Все районы'}</td><td>${escapeText(b)||'Все адреса'}</td><td>${c||'Все виды'}</td><td>${n}</td><td><button class="link" onclick="restore(${i})">Повторить ↗</button></td></tr>`).join('')):'<section>Пока нет запросов. История сохраняется до перезагрузки страницы.</section>')}
+function about(){nav('about','Документы');result.innerHTML='<section><div><h2>Структура расписания</h2><p>Для учебного макета использованы отдельные поля из рекомендуемого образца расписания выезда. Каждая строка представляет условный пример для одного адреса и вида работ.</p><p><a href="https://www.consultant.ru/document/cons_doc_LAW_500389/35a2fb270cbf229453a9706d2874b0a7849015a9/">Приказ МЧС России от 13.01.2025 № 19</a></p><p><a href="https://protect.gost.ru/gost/details/ec5a6412-4a7e-42e1-a3f7-9cd8f6745308">ГОСТ Р ИСО 9241-110-2016. Принципы организации диалога</a></p><p>Макет не проходил оценку соответствия и не связан с системами МЧС.</p></div></section>'}
+form.onsubmit=e=>{e.preventDefault();show(true)};form.onreset=()=>setTimeout(()=>show(),0)
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>({search:()=>show(),history:historyPage,about})[b.dataset.nav]())
+show()
+</script></html>

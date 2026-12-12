@@ -1,39 +1,31 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ночной заезд – прототип</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RELAY / Полёт над ущельем</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0b0e19;color:white;font:17px/1.45 Arial}main{max-width:980px;width:92%;margin:auto;padding:3vh 0}a{color:#ffb574}header,section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:20px}b{color:#ff873b}h1{font:bold italic clamp(30px,5vw,62px)/1 Arial;letter-spacing:-.05em;margin:20px 0 0}p{max-width:740px;color:#c7cfe7}button{background:#ff822e;border:0;padding:16px 27px;font:bold 17px Arial;color:#111;cursor:pointer;touch-action:manipulation}button:disabled{background:#333a4a;color:white}
-.stage{background:radial-gradient(ellipse at 50% 80%,#20386b,transparent 71%),repeating-linear-gradient(118deg,#111929 0 3px,#101728 3px 6px);aspect-ratio:16/9;position:relative;overflow:hidden;margin:16px 0}.track{position:absolute;bottom:9%;left:5%;right:5%;height:10%;background:#000c;border:1px solid #fff9}.zone{position:absolute;inset-block:0;background:repeating-linear-gradient(120deg,#ff7619 0 8px,#ff9349 8px 14px)}.bar{width:5px;height:150%;top:-25%;position:absolute;background:white;box-shadow:0 0 10px white;transform:translateX(-50%)}output{font-weight:bold}details{margin-top:24px;border-top:1px solid #555;padding:16px 0}summary{cursor:pointer}small{font:14px monospace}
-.stage{container-type:inline-size;text-align:center}.dial{width:53%;aspect-ratio:1;margin:7% auto;border-radius:50%;background:repeating-conic-gradient(from -90deg,white 0 1deg,transparent 1deg 4deg),conic-gradient(from -90deg,#164570 0 32%,#ff6320 32% 50%,transparent 50%);mask:radial-gradient(closest-side,transparent 84%,black 85%);clip-path:inset(0 0 50%)}.hud{position:absolute;inset:30% 0 auto;font:italic 900 14cqw/1 Arial}.hud span{display:block;color:#ff8132;font:bold 2.2cqw monospace;letter-spacing:.3em}</style><main><header><a href="index.html#games">← Портфолио</a><small>ПРОТОТИП / 01</small></header><h1>Поймай момент</h1><p>Пять переключений передач. Нажми пробел или кнопку, когда белая метка окажется в оранжевой зоне. Чем ближе к центру, тем больше очков.</p>
-<section><strong id="step"></strong><b id="score"></b></section><div class="stage"><div class="dial"></div><div class="hud"><span>ПЕРЕДАЧА</span><strong>01</strong></div><div class="track"><div class="zone"></div><div class="bar"></div></div></div><section><button id="hit">Начать заезд</button><output aria-live="polite"></output></section>
-<details open><summary>Как устроена механика</summary><p>За точное попадание игрок получает 100 очков, за попадание у края зоны – 50, за промах – 0. Для победы нужно набрать 300 из 500. После промаха заезд продолжается, поэтому остаётся шанс отыграться.</p><p>От первой передачи к пятой ширина зоны уменьшается с 32% до 16% шкалы, а метка ускоряется. Первый этап знакомит с управлением, последние два требуют поймать новый ритм.</p></details></main>
-<script>
-const $=s=>document.querySelector(s),btn=$('#hit'),out=$('output')
-let n=0,total=0,start=0,state='ready',frame
-const center=()=>[61,36,74,45,68][n],half=()=>16-2*n
-function setup(){document.querySelector(".hud strong").textContent="0"+(n+1);
- $('#step').textContent='Передача '+(n+1)+' / 5'
- $('#score').textContent=total+' / 500'
- $('.zone').style.left=center()-half()+'%'
- $('.zone').style.width=2*half()+'%'
- $('.bar').style.left='0%'
+*{box-sizing:border-box}body{background:#0b0a1b;color:white;margin:0;font:16px Arial;display:grid;place-items:center;min-height:100dvh}main{width:min(96vw,145vh,1440px)}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0}a{color:#8cffff}section{position:relative;overflow:hidden;aspect-ratio:16/9;background:#241348;isolation:isolate}canvas{width:100%;height:100%;display:block;touch-action:none;outline:0}button{border:none;background:#80fff8;color:#121136;padding:14px 21px;cursor:pointer;font:bold 16px Arial;touch-action:none}button+button{background:#201c46;color:white}button:disabled{opacity:.55}article{position:absolute;inset:0;display:grid;align-content:center;justify-items:start;padding:5%;background:linear-gradient(90deg,#0b0a21ef,transparent 72%)}h1{font:italic 1000 clamp(42px,8vw,130px)/1 Arial;letter-spacing:-.07em;margin:10px 0}p{line-height:1.55;max-width:380px;color:#e3def3}small,b{font:bold 14px monospace;letter-spacing:.14em;color:#9cffff}aside{pointer-events:none;position:absolute;top:3%;left:3%;right:3%;display:flex;justify-content:space-between;text-shadow:0 2px 6px #000;font:bold clamp(14px,2vw,28px) monospace}output{position:absolute;left:48%;top:24%;font:bold 25px Arial;pointer-events:none;text-shadow:0 1px 5px #111}#boost{position:absolute;bottom:4%;right:3%;border-radius:34px;background:#1a1539bf;border:1px solid cyan;color:white}footer{font-size:14px;color:#dedbeb}footer button{padding:10px 16px}[hidden]{display:none!important}@media(max-width:740px){section{aspect-ratio:4/5;max-height:78dvh;width:100%}article{background:#100a2e77}p{max-width:290px}small,b{font-size:11px}.row button{font-size:14px;padding:12px}aside{font-size:14px}}@media(max-height:540px){main{width:min(94vw,142vh)}section{aspect-ratio:16/9}article p{margin:0;font-size:13px}h1{font-size:40px}}
+</style>
+<main><header><a href="index.html#games">← Портфолио</a><small>RELAY / UNITY WEBGL</small></header>
+<section><canvas id="unity-canvas" tabindex="0" width="1280" height="720"></canvas><aside hidden><span></span><span></span><span></span></aside><output></output><button hidden id="boost">Ускорение</button>
+<article><b>МАРШРУТ 01</b><h1>RELAY</h1><p>Пройди 30 колец над ущельем. Попадания в центр дают больше очков. Ускорение удваивает награду, промах сбрасывает серию.</p><div class="row"><button id="go" disabled>Загрузка</button><button id="route" disabled>Сменить трассу</button></div><small id="best"></small></article></section>
+<footer><span>Стрелки или WASD · Пробел для ускорения · На телефоне веди пальцем по экрану</span><button id="pause" disabled>Пауза</button></footer></main>
+<script src="relay/Relay.loader.js"></script><script>
+const $=q=>document.querySelector(q),go=$('#go'),route=$('#route'),pauseBtn=$('#pause'),boost=$('#boost'),menu=$('article'),hud=$('aside'),canvas=$('canvas')
+let unity,level=1,state=-1,ready=false
+function send(key){unity?.SendMessage('Relay','Command',key)}
+function record(){ $('#best').textContent='ЛИЧНЫЙ РЕКОРД  /  '+(localStorage.getItem('relay'+level)||0)}
+function start(){send(state===2?'resume':'start');canvas.focus()}
+go.onclick=start;route.onclick=()=>{level=level%3+1;send('route');$('article b').textContent='МАРШРУТ 0'+level;record()}
+pauseBtn.onclick=()=>send('pause');boost.onpointerdown=e=>{e.preventDefault();boost.setPointerCapture(e.pointerId);send('boost')};boost.onlostpointercapture=()=>send('stop')
+window.addEventListener('keydown',e=>{if(e.key==='Escape')state===2?start():send('pause')})
+document.onvisibilitychange=()=>{if(document.hidden)send('pause')}
+const intro=$('p').textContent
+window.relayHUD=(m,n,p,c,v,en,msg)=>{
+ if(state!==m){
+ state=m;menu.hidden=m===1;hud.hidden=boost.hidden=pauseBtn.disabled=m!==1;route.hidden=m===2
+ if(m===3)localStorage.setItem('relay'+level,Math.max(p,Number(localStorage.getItem('relay'+level))))
+ record();$('h1').textContent=['RELAY','','Пауза','Финиш'][m]
+ $('p').textContent=m===3?p+' очков за 30 колец. Попробуй улучшить результат или выбери другую трассу.':intro
+ go.textContent=['В полёт','','Продолжить','Ещё раз'][m];go.disabled=route.disabled=false
+ }
+ hud.children[0].textContent=Math.min(n+1,30)+' / 30';hud.children[1].textContent=p+' ОЧК. ×'+Math.min(4,c+1);hud.children[2].textContent=v+' КМ/Ч';boost.textContent='Ускорение '+en+'%';$('output').textContent=m===1?(msg==='MISS'?'Мимо':msg):''
 }
-function move(t){
- const x=100-Math.abs(100-(Math.max(0,t-start)*(.067+n*.013))%200)
- $('.bar').style.left=x+'%'
- frame=requestAnimationFrame(move)
-}
-function run(){setup();start=performance.now();state='go';btn.disabled=false;btn.textContent='Переключить';move(start)}
-function press(){
- if(state==='wait')return
- if(state!=='go'){n=total=0;out.textContent='Цель – 300 очков';run();return}
- cancelAnimationFrame(frame)
- const delta=Math.abs(parseFloat($('.bar').style.left)-center())/half()
- const points=delta>1?0:Math.round(100-50*delta)
- total+=points;$('#score').textContent=total+' / 500'
- out.textContent=points?'+'+points+' очков':'Промах'
- if(++n===5){state='end';btn.textContent='Ещё заезд';out.textContent=(total>=300?'Победа! ':'Финиш. ')+total+' из 500';return}
- state='wait';btn.disabled=true;setTimeout(run,650)
-}
-btn.onclick=press
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='SUMMARY'){e.preventDefault();if(!e.repeat)press()}})
-setup()
+createUnityInstance(canvas,{dataUrl:'relay/Relay.data',frameworkUrl:'relay/Relay.framework.js',codeUrl:'relay/Relay.wasm',streamingAssetsUrl:'StreamingAssets',companyName:'Zinina',productName:'Relay',productVersion:'1',devicePixelRatio:Math.min(devicePixelRatio,1.5)},p=>{if(state<0)go.textContent='Загрузка '+Math.floor(100*p)+'%'}).then(u=>{unity=u;ready=true}).catch(e=>{go.textContent='Нужен WebGL 2';console.error(e)})
 </script></html>
