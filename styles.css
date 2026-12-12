@@ -42,8 +42,8 @@ img { display: block; width: 100%; }
 .visual img { transition: transform .25s ease; }
 .project-link:hover .visual img { transform: scale(1.035); }
 .project-cover .visual { background: #293c55; }
-.project-lamp .visual { background: #362137; }
-.project-cover .visual img, .project-lamp .visual img { height: 88%; width: auto; min-height: 0; box-shadow: 0 18px 34px #0005; }
+#graphic .project-logo { grid-column: 1 / -1; }
+.project-cover .visual img { height: 88%; width: auto; min-height: 0; box-shadow: 0 18px 34px #0005; }
 .project-logo .visual { background: #d9c1a8; }
 .project-site .visual { background: #354137; }
 .project-dispatcher .visual { background: #344659; }
